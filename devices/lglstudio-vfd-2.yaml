@@ -1,0 +1,14 @@
+# Second LGL Studio V16 clock. Same firmware as lglstudio-vfd.yaml, which this file pulls in
+# whole as a package; only the device name and the API/OTA key differ. Substitutions here
+# override the package's, and the api key below replaces the package's !secret.
+# Change behaviour in lglstudio-vfd.yaml so both clocks keep the same build.
+substitutions:
+  name: "lglstudio-vfd-2"
+  friendly_name: "LGL VFD Clock 2"
+
+packages:
+  base: !include lglstudio-vfd.yaml
+
+api:
+  encryption:
+    key: !secret lglstudio_vfd_2_api_key
